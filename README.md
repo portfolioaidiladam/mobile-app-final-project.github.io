@@ -1,97 +1,152 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Mobile App Final Project
 
-# Getting Started
+A comprehensive mobile application built with React Native featuring user authentication, data persistence, API integration, and push notifications.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **User Authentication**: Secure signup and login functionality
+- **Home Screen**: Display list of items fetched from external API
+- **Detail View**: Detailed information for each item
+- **Favorites**: Save and manage favorite items using local storage
+- **Settings**: Customizable app settings and preferences
+- **Notifications**: Push notification support
+- **API Integration**: Real-time data fetching from external sources
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Project Structure
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+```
+mobile-app-project/
+├── src/
+│   ├── screens/
+│   │   ├── auth/
+│   │   │   ├── SignupScreen.js
+│   │   │   └── LoginScreen.js
+│   │   ├── main/
+│   │   │   ├── HomeScreen.js
+│   │   │   ├── DetailScreen.js
+│   │   │   └── FavoritesScreen.js
+│   │   └── settings/
+│   │       ├── SettingsMenu.js
+│   │       ├── SettingsScreen.js
+│   │       └── NotificationSettings.js
+│   ├── services/
+│   │   ├── api.js
+│   │   └── storage.js
+│   └── utils/
+│       └── notifications.js
+├── screenshots/
+│   ├── figma-evidence1.png
+│   ├── figma-evidence2.png
+│   ├── signup_screen_evidence.png
+│   ├── signup_error.png
+│   ├── login_screen_evidence.png
+│   ├── login_error.png
+│   ├── home-screen-evidence.png
+│   ├── evidence-detail-navigation.png
+│   ├── evidence-detail-screen.png
+│   ├── evidence-persistence.png
+│   ├── evidence-integrateScreen-persistence.png
+│   ├── evidence-api-ux.png
+│   ├── evidence-menu-icon.jpg
+│   ├── evidence-menu-items.jpg
+│   ├── evidence-settings-screen.png
+│   ├── evidence-notification-configure.png
+│   └── evidence-notification-alert.png
+├── user_stories.md
+├── App.js
+├── package.json
+└── README.md
+```
 
-```sh
-# Using npm
+## Technologies Used
+
+- **React Native**: Mobile app framework
+- **React Navigation**: Navigation between screens
+- **AsyncStorage**: Local data persistence
+- **Expo Notifications**: Push notification support
+- **JSONPlaceholder API**: External data source
+
+## Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/yourusername/mobile-app-final-project.git
+```
+
+2. Install dependencies:
+```bash
+cd mobile-app-final-project
+npm install
+```
+
+3. Install pods for iOS (if running on iOS):
+```bash
+cd ios
+pod install
+cd ..
+```
+
+4. Start the development server:
+```bash
 npm start
-
-# OR using Yarn
-yarn start
+# or
+npx react-native run-android
+npx react-native run-ios
 ```
 
-## Step 2: Build and run your app
+## Key Features Implementation
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Authentication
+- Signup with username, email, and password validation
+- Login with email and password
+- Error handling for existing users and invalid credentials
 
-### Android
+### Data Management
+- Fetch posts from JSONPlaceholder API
+- Local storage for favorites using AsyncStorage
+- Real-time data synchronization
 
-```sh
-# Using npm
-npm run android
+### Navigation
+- Stack navigation for authentication flow
+- Tab navigation for main app screens
+- Settings menu accessible from header
 
-# OR using Yarn
-yarn android
+### Notifications
+- Permission handling
+- Test notification functionality
+- Configurable notification settings
+
+## API Integration
+
+The app integrates with JSONPlaceholder API to fetch sample posts:
+```javascript
+https://jsonplaceholder.typicode.com/posts
 ```
 
-### iOS
+## Testing Credentials
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+For testing the login functionality:
+- Email: `test@email.com`
+- Password: `password123`
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## Screenshots
 
-```sh
-bundle install
-```
+All required screenshots are available in the `/screenshots` directory.
 
-Then, and every time you update your native dependencies, run:
+## User Stories
 
-```sh
-bundle exec pod install
-```
+Complete user stories are documented in `user_stories.md`
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## License
 
-```sh
-# Using npm
-npm run ios
+This project is created for educational purposes as part of a mobile development course.
 
-# OR using Yarn
-yarn ios
-```
+## Author
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+[Your Name]
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Acknowledgments
 
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- React Native community
+- JSONPlaceholder for providing free fake API
+- Course instructors and peers
